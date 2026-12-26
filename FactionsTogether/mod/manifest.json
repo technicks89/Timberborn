@@ -1,0 +1,11 @@
+{
+  "Name": "Factions Together",
+  "Version": "0.1.0",
+  "Id": "FactionsTogether",
+  "MinimumGameVersion": "1.1.0.0",
+  "Description": "Keep every faction mod enabled at once. When a settlement loads, the faction mods it does not use are set aside for that settlement, so they cannot break it.",
+  "RequiredMods": [
+    { "Id": "Harmony", "MinimumVersion": "2.4.1" }
+  ],
+  "OptionalMods": []
+}

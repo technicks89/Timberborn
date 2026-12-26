@@ -1,0 +1,43 @@
+{
+  "FourSeasonsConfigSpec": {
+    "SeasonLengthInDays": 12,
+    "TransitionDays": 3.0,
+    "SeasonalVisuals": true,
+    "Spring": {
+      "PlantGrowth": 1.25,
+      "RiverFlow": 1.3,
+      "Hunger": 1.0,
+      "Thirst": 1.0,
+      "DroughtLength": 0.6,
+      "BadtideLength": 1.0,
+      "BadtideChance": 0.75
+    },
+    "Summer": {
+      "PlantGrowth": 1.0,
+      "RiverFlow": 0.9,
+      "Hunger": 1.0,
+      "Thirst": 1.25,
+      "DroughtLength": 1.4,
+      "BadtideLength": 1.0,
+      "BadtideChance": 0.75
+    },
+    "Autumn": {
+      "PlantGrowth": 0.75,
+      "RiverFlow": 1.0,
+      "Hunger": 1.0,
+      "Thirst": 1.0,
+      "DroughtLength": 0.8,
+      "BadtideLength": 1.0,
+      "BadtideChance": 1.75
+    },
+    "Winter": {
+      "PlantGrowth": 0.2,
+      "RiverFlow": 0.7,
+      "Hunger": 1.25,
+      "Thirst": 1.0,
+      "DroughtLength": 0.7,
+      "BadtideLength": 1.0,
+      "BadtideChance": 0.75
+    }
+  }
+}

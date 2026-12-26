@@ -1,0 +1,14 @@
+ID,Text,Comment
+FourSeasons.Spring,Spring,
+FourSeasons.Summer,Summer,
+FourSeasons.Autumn,Autumn,
+FourSeasons.Winter,Winter,
+FourSeasons.Panel,"{0}, day {1} of {2}","{0} season name, {1} day of the season, {2} season length"
+FourSeasons.Started,"{0} has begun.","{0} season name"
+FourSeasons.Effect.PlantGrowth,Plant growth,
+FourSeasons.Effect.RiverFlow,River flow,
+FourSeasons.Effect.Hunger,Beaver hunger,
+FourSeasons.Effect.Thirst,Beaver thirst,
+FourSeasons.Effect.DroughtLength,Drought length,
+FourSeasons.Effect.BadtideLength,Badtide length,
+FourSeasons.Effect.BadtideChance,Badtide chance,

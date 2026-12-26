@@ -1,0 +1,11 @@
+{
+  "Name": "Four Seasons",
+  "Version": "0.1.0",
+  "Id": "FourSeasons",
+  "MinimumGameVersion": "1.1.0.0",
+  "Description": "Spring, summer, autumn and winter on their own calendar. Seasons change plant growth, river flow, droughts, badtides and beaver appetites, and bring autumn leaves and snow.",
+  "RequiredMods": [
+    { "Id": "Harmony", "MinimumVersion": "2.4.1" }
+  ],
+  "OptionalMods": []
+}

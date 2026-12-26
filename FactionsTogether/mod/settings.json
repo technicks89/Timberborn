@@ -1,0 +1,7 @@
+{
+  "NeverSetAside": [],
+  "DoNothingWhenEnabled": [
+    "ConfigurableFaction",
+    "Calloatti.OmniFactionDevTool"
+  ]
+}
