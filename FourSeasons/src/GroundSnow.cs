@@ -15,9 +15,11 @@ namespace FourSeasons {
     private const int Steps = 10;
     private const int NoiseSize = 512;
     private static readonly int BaseAlbedo = Shader.PropertyToID("_BaseAlbedoTex");
-    private static readonly Color32 Snow = new(238, 242, 250, 255);
-    // Terrain is darkened by a gradient over altitude. Lifting it keeps snow from looking gray.
-    private static readonly Color32 SnowAltitudeShade = new(188, 190, 194, 255);
+    private static readonly Color32 Snow =
+        new(SeasonLight.GroundSnowRed, SeasonLight.GroundSnowGreen, SeasonLight.GroundSnowBlue, 255);
+    // Terrain is shaded by a gradient over altitude. Flattening it keeps snow the same color everywhere.
+    private static readonly Color32 SnowAltitudeShade =
+        new(SeasonLight.NeutralShade, SeasonLight.NeutralShade, SeasonLight.NeutralShade, 255);
 
     private readonly SeasonService _seasons;
     private List<Layer> _layers;

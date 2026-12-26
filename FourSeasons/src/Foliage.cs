@@ -1,3 +1,4 @@
+using FourSeasons.Core;
 using System.Collections.Generic;
 using Timberborn.BaseComponentSystem;
 using Timberborn.EntitySystem;
@@ -23,15 +24,15 @@ namespace FourSeasons {
   /// dozen meshes recolors the whole map.
   /// </summary>
   public class FoliageColorer : IUpdatableSingleton, IUnloadableSingleton {
-    // Vertex colors are linear, hence the dark-looking numbers.
+    // Dark-looking numbers, because daylight brightens them by about half. Green leaves are around 0.3.
     private static readonly Dictionary<string, Color> AutumnColors = new() {
-        { "Birch", new Color(0.62f, 0.38f, 0.04f) },
-        { "Oak", new Color(0.36f, 0.13f, 0.04f) },
-        { "Maple", new Color(0.52f, 0.06f, 0.03f) },
-        { "ChestnutTree", new Color(0.52f, 0.23f, 0.03f) },
-        { "BlueberryBush", new Color(0.40f, 0.07f, 0.05f) },
+        { "Birch", new Color(0.50f, 0.37f, 0.10f) },
+        { "Oak", new Color(0.38f, 0.20f, 0.09f) },
+        { "Maple", new Color(0.46f, 0.15f, 0.07f) },
+        { "ChestnutTree", new Color(0.46f, 0.27f, 0.08f) },
+        { "BlueberryBush", new Color(0.38f, 0.13f, 0.10f) },
     };
-    private static readonly Color SnowColor = new(0.80f, 0.86f, 0.95f);
+    private static readonly Color SnowColor = new(SeasonLight.LeafSnowRed, SeasonLight.LeafSnowGreen, SeasonLight.LeafSnowBlue);
     private const float SnowCover = 0.8f;
     private const int Steps = 32;
 

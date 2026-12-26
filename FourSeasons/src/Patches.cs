@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FourSeasons.Core;
 using HarmonyLib;
 using Timberborn.GameCycleSystem;
 using Timberborn.Gathering;
@@ -75,19 +76,28 @@ namespace FourSeasons {
   [HarmonyPatch(typeof(Sun), "UpdateColors")]
   internal static class SunPatch {
     private static readonly float[] Red = { 1f, 1f, 1f, 0.88f };
-    private static readonly float[] Green = { 1f, 0.98f, 0.91f, 0.94f };
-    private static readonly float[] Blue = { 1f, 0.92f, 0.8f, 1f };
+    private static readonly float[] Green = { 1f, 0.98f, 0.96f, 0.90f };
+    private static readonly float[] Blue = { 1f, 0.92f, 0.9f, 0.92f };
     private static readonly float[] Intensity = { 1f, 1.06f, 0.97f, 0.88f };
+    private static readonly float[] Softening = { 0f, 0f, 0.4f, 0.8f };
     private static readonly float[] FogDensity = { 1f, 0.9f, 1.25f, 1.5f };
 
     private static void Postfix(Light ____sun) {
       if (SeasonService.Active is not { } seasons || !seasons.Config.SeasonalVisuals) return;
       var tint = new Color(seasons.Blend(Red), seasons.Blend(Green), seasons.Blend(Blue));
-      ____sun.color *= tint;
+      var softening = seasons.Blend(Softening);
+      ____sun.color = Soften(____sun.color, softening) * tint;
       ____sun.intensity *= seasons.Blend(Intensity);
-      RenderSettings.ambientEquatorColor *= tint;
+      RenderSettings.ambientSkyColor = Soften(RenderSettings.ambientSkyColor, softening);
+      RenderSettings.ambientEquatorColor = Soften(RenderSettings.ambientEquatorColor, softening) * tint;
+      RenderSettings.ambientGroundColor = Soften(RenderSettings.ambientGroundColor, softening);
       RenderSettings.fogColor *= tint;
       RenderSettings.fogDensity *= seasons.Blend(FogDensity);
+    }
+
+    private static Color Soften(Color c, float strength) {
+      var (r, g, b) = SeasonLight.Soften(c.r, c.g, c.b, strength);
+      return new Color(r, g, b, c.a);
     }
   }
 }

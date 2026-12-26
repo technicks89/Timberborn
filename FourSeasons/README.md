@@ -17,6 +17,7 @@ separate from the game's weather cycles. Built against Timberborn 1.1.2.9.
 - A drought or badtide uses the season it starts in. Badwater sources keep their normal flow.
 - Leaves turn in autumn, and snow covers the ground and leaves in winter. Water, buildings
   and paths get no snow, and some crops (such as wheat) keep their color.
+- Autumn and winter soften the game's strongly colored light, so sunsets do not turn snow red.
 - The mod writes nothing to save files.
 
 ## Install
@@ -45,5 +46,6 @@ the same version of the mod with the same settings.
 
     dotnet run --project tests/tests.csproj
 
-These cover the calendar, growth timing, leaf detection and snow blending. To check the rest in
+These cover the calendar, growth timing, leaf detection, snow blending and
+estimated snow brightness. To check the rest in
 the game, open the developer menu and use "Four Seasons: Skip to next season".

@@ -1,0 +1,23 @@
+{
+  "mods": {
+    "Emberpelts": 3346318229, "Leaf Coats": 3552203634, "Whitepaws": 3647584961, "FrostyWhiskers": 3729089910,
+    "Deepfurs": 3815100125, "Burrowers": 3856902094, "Pointdexters": 3861960191,
+    "Harmony": 3284904751, "Mod Settings": 3283831040, "Moddable Tool Groups": 3612110827, "TimberUi": 3430626620,
+    "TimberCommons": 3337906807, "TImprove 4 UI": 3472334132, "Vertical Nav Mesh": 3631491885,
+    "Bobingabout Script Pack": 3416879061, "Bobingabout Commute Balancer": 3663421750, "Bobingabout's Housing Optimize": 3438044391, "Grauschweif's Scriptpack": 3595856761,
+    "Lapantouflemagics Texture Pack": 3343989162, "1x1x2Storage": 3281653061, "Logstairs": 3281774771, "Ladder": 3286476486,
+    "Tubeway Levee": 3428836080, "Tubeway Top Connection": 3477207123, "Grid Cutting Patterns": 3739849811
+  },
+  "collections": {
+    "Deepfurs": ["Deepfurs", "Harmony"],
+    "Burrowers": ["Burrowers", "Harmony"],
+    "Emberpelts": ["Emberpelts", "Harmony", "Bobingabout Script Pack"],
+    "Leaf Coats": ["Leaf Coats", "Harmony", "Bobingabout Script Pack", "Vertical Nav Mesh", "Ladder"],
+    "Pointdexters": ["Pointdexters", "Harmony", "Bobingabout Script Pack", "Ladder", "Tubeway Levee", "Tubeway Top Connection"],
+    "FrostyWhiskers": ["FrostyWhiskers", "Harmony", "Moddable Tool Groups", "Mod Settings", "Grauschweif's Scriptpack",
+      "Lapantouflemagics Texture Pack", "TimberCommons", "TImprove 4 UI", "TimberUi", "Grid Cutting Patterns"],
+    "Whitepaws": ["Whitepaws", "Harmony", "1x1x2Storage", "Logstairs", "Lapantouflemagics Texture Pack", "Moddable Tool Groups",
+      "Mod Settings", "TimberCommons", "Grauschweif's Scriptpack", "Bobingabout Commute Balancer", "Bobingabout Script Pack", "Ladder",
+      "Bobingabout's Housing Optimize"]
+  }
+}

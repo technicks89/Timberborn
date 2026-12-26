@@ -79,5 +79,32 @@ for (var i = 0; i < 512; i++) { seam = Math.Max(seam, Math.Abs(noise[i * 512] - 
 Check(seam < 3 * inside + .02, "noise has no visible seam");
 Check(noise.All(n => SnowBlend.Coverage(0, n) == 0 && SnowBlend.Coverage(1, n) == 1), "no snow at 0, full cover at 1");
 
+// The game's light at each time of day (Sun.blueprint.json), with this mod's winter tint and intensity.
+var lights = new (string name, float[] sun, float power, float angle, float[] sky)[] {
+    ("sunrise", [1f, .929f, .8f], 1.2f, 32, [.098f, .301f, .479f]), ("day", [1f, .963f, .85f], 1.1f, 45, [.624f, .631f, .973f]),
+    ("sunset", [1f, .831f, .514f], 1.3f, 30, [.651f, .126f, .371f]), ("night", [0f, .325f, 1f], 1.2f, 45, [.258f, .407f, 1f])
+};
+float[] Lit(float[] surface, float[] sun, float power, float facing, float[] sky, float softening) {
+  float[] A((float r, float g, float b) c) => [c.r, c.g, c.b];
+  var s = A(SeasonLight.Soften(sun[0], sun[1], sun[2], softening));
+  var a = A(SeasonLight.Soften(sky[0], sky[1], sky[2], softening));
+  float[] tint = [.88f, .90f, .92f];
+  return surface.Select((c, i) => c * (s[i] * tint[i] * power * .88f * facing + a[i])).ToArray();
+}
+const float shaders = 2 * SeasonLight.NeutralShade / 255f * 2 * 140 / 255f;
+float[] ground = [SeasonLight.GroundSnowRed / 255f * shaders, SeasonLight.GroundSnowGreen / 255f * shaders, SeasonLight.GroundSnowBlue / 255f * shaders];
+float[] leaf = [SeasonLight.LeafSnowRed, SeasonLight.LeafSnowGreen, SeasonLight.LeafSnowBlue];
+foreach (var (name, sun, power, angle, sky) in lights) {
+  var flat = Lit(ground, sun, power, MathF.Sin(angle * MathF.PI / 180), sky, .8f);
+  var facing = Lit(leaf, sun, power, 1, sky, .8f);
+  Console.WriteLine($"      {name}: ground {string.Join(" ", flat.Select(c => c.ToString("0.00")))}, leaves in full sun {string.Join(" ", facing.Select(c => c.ToString("0.00")))}");
+  Check(flat.Max() < .95 && facing.Max() < 1.15, name + ": snow stays below the glow");
+}
+var noon = Lit(ground, lights[1].sun, 1.1f, .707f, lights[1].sky, .8f);
+Check(noon.Min() > .7 && noon.Max() / noon.Min() < 1.12, "snow is bright and close to white by day");
+var dusk = Lit(ground, lights[2].sun, 1.3f, .5f, lights[2].sky, .8f);
+Check(dusk[0] / dusk[1] < 1.3, "snow is not red at sunset");
+Check(SeasonLight.Soften(.65f, .13f, .37f, 0) == (.65f, .13f, .37f), "spring and summer light is the game's own");
+
 Console.WriteLine(failures == 0 ? "All passed" : failures + " FAILED");
 return failures;
